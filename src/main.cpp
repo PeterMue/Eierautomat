@@ -35,7 +35,7 @@ void setup() {
     errorLed = new EasyLed(ERROR_LED_PIN, EasyLed::ActiveLevel::Low);
 
     display->begin();
-    display->setText("Betriebsbereit");
+    display->setText("\nBetriebsbereit");
     coinAcceptor->begin();
     dispensers->begin();
     state = IDLE;
@@ -56,7 +56,7 @@ void loop() {
         case IDLE:
             coinAcceptor->enable();
             errorLed->off();
-            display->setText("Betriebsbereit");
+            display->setText("\nBetriebsbereit");
             if (!dispensers->ready()) {
                 state = dispensers->empty() ? EMPTY : OUT_OF_ORDER;
                 Debug::stateTransition("IDLE", state, "Dispenser not ready");
@@ -104,10 +104,10 @@ void loop() {
                     case Dispenser::DISPENSE:
                     case Dispenser::RECOVER:
                     case Dispenser::RETURN:
-                        display->setText("Warenausgabe");
+                        display->setText("\nWarenausgabe");
                         break;
                     case Dispenser::REMOVAL:
-                        display->setText("Entnahme");
+                        display->setText("\nEntnahme");
                         break;
                     case Dispenser::ERROR:
                         Debug::log("Error dispensing!");
@@ -132,7 +132,7 @@ void loop() {
         case EMPTY:
             errorLed->on();
             coinAcceptor->disable();
-            display->setText("Leer");
+            display->setText("\nLeer");
             if (dispensers->ready()) {
                 state = IDLE;
                 Debug::stateTransition("EMPTY", state, "Dispenser ready");
