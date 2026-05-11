@@ -57,6 +57,9 @@ The Eierautomat project is an automated egg vending machine designed to provide 
     - **Interval**
       - **Set Delay**: Allows setting the coin pulse max delay.
       - **Range**: 10 to 500 ms.
+    - **Init Delay**
+      - **Set Delay**: Allows setting the coin acceptor initialization delay.
+      - **Range**: 100 to 750 ms.
     - **1 Pulse**
       - **Set Value**: Allows setting the value for 1 pulse.
       - **Range**: 0 to 200 ct.
