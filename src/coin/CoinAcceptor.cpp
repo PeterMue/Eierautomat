@@ -11,7 +11,8 @@ CoinAcceptor::CoinAcceptor(uint8_t pulsePin, uint8_t enable_pin)
       balance(0),
       values{0},
       enabledInternal(false),
-      enabled(false) {
+      enabled(false),
+      initDelay(250) {
     pinMode(pulsePin, INPUT);
     pinMode(enablePin, OUTPUT);
 }
@@ -25,6 +26,8 @@ void CoinAcceptor::begin() {
     values[4] = Storage::instance->coin4value.get();
     values[5] = Storage::instance->coin5value.get();
     values[6] = Storage::instance->coin6value.get();
+
+    initDelay = Storage::instance->coinAcceptorInitDelay.get();
 
     attachInterrupt(digitalPinToInterrupt(this->pulsePin), pulseHandler, FALLING);
 
@@ -98,7 +101,7 @@ void CoinAcceptor::enable() {
     if(enableTask != nullptr) {
         enableTimer.cancel(enableTask);
     }
-    enableTask = this->enableTimer.in(COIN_ACCEPTOR_INIT_DELAY, [](CoinAcceptor *self) -> bool {
+    enableTask = this->enableTimer.in(initDelay, [](CoinAcceptor *self) -> bool {
         self->pulses = 0;
         self->enabledInternal = true;
         Debug::log("Coin pulse handler attached");

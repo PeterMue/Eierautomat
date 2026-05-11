@@ -30,6 +30,8 @@ struct Storage {
     // statistics
     EEPROMStorage<unsigned int> sold;
     EEPROMStorage<unsigned int> total;
+    // coin init delay
+    EEPROMStorage<unsigned int> coinAcceptorInitDelay;
 private:
     Storage();
 

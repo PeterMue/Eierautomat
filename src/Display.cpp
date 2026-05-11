@@ -25,6 +25,10 @@ MENU_SCREEN(coinScreen, coinScreenItems,
         [](unsigned int delay) { Storage::instance->coinPulseMaxDelay.set(delay); },
         WIDGET_RANGE(Storage::instance->coinPulseMaxDelay.get(), 10U, 10U, 500U, "%d ms")),
     //         |>--------------+|
+    ITEM_WIDGET("init delay",
+        [](unsigned int delay) { Storage::instance->coinAcceptorInitDelay.set(delay); },
+        WIDGET_RANGE(Storage::instance->coinAcceptorInitDelay.get(), 10U, 100U, 750U, "%d ms")),
+    //         |>--------------+|
     ITEM_WIDGET("1 pulse",
         [](unsigned int value) { Storage::instance->coin1value.set(value); },
         WIDGET_RANGE(Storage::instance->coin1value.get(), 5U, 0U, 200U, "%03d ct")),

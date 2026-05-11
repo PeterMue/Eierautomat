@@ -32,6 +32,7 @@ class CoinAcceptor {
     volatile bool enabledInternal;
 
     bool enabled;
+    unsigned int initDelay;
 
     Timer<10, millis, CoinAcceptor *> balanceResetTimer;
     Timer<10, millis, CoinAcceptor *>::Task balanceResetTask;
