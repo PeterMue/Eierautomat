@@ -24,7 +24,9 @@ Storage::Storage() :
           balanceResetDelay(price.nextAddress(), 25),
           // statistics
           sold(balanceResetDelay.nextAddress(), 0),
-          total(sold.nextAddress(), 0)
+          total(sold.nextAddress(), 0),
+          // coin init delay
+          coinAcceptorInitDelay(total.nextAddress(), 250)
     //
     {
         /* intentionally left blank */
