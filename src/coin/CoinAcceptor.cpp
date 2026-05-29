@@ -33,7 +33,7 @@ void CoinAcceptor::begin() {
 
     enable();
 
-    Debug::log("Coin acceptor initialized: maxDelay: " + String(pulseMaxDelay) + ", balance reset: " + String(Storage::instance->balanceResetDelay.get() * 1000));
+    Debug::log("Coin acceptor initialized: maxDelay: " + String(pulseMaxDelay) + ", balance reset: " + String((unsigned long)Storage::instance->balanceResetDelay.get() * 1000UL));
     Debug::log("Coins: [1] " + String(values[1]) + " ct, [2] " + String(values[2]) + " ct, [3] " + String(values[3]) + " ct, [4] " + String(values[4]) + " ct, [5] " + String(values[5]) + " ct, [6] " + String(values[6]) + " ct");
 }
 
@@ -70,7 +70,7 @@ void CoinAcceptor::scheduleBalanceReset() {
         balanceResetTimer.cancel(balanceResetTask);
         balanceResetTask = nullptr;
     }
-    unsigned int delay = Storage::instance->balanceResetDelay.get() * 1000;
+    unsigned long delay = (unsigned long)Storage::instance->balanceResetDelay.get() * 1000UL;
     if(delay == 0) {
         return;
     }
